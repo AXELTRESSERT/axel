@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axel Store - t.me/axelganteng1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2ecc71;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --warning: #f39c12;
+            --success: #27ae60;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+        
+        .header {
+            background: rgba(44, 62, 80, 0.9);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .telegram-link {
+            background: #0088cc;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-link:hover {
+            background: #0077b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .login-section {
+            background: rgba(44, 62, 80, 0.85);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 50px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .login-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary), var(--success));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+        }
+        
+        .product-section {
+            display: none;
+        }
+        
+        .welcome-bar {
+            background: rgba(44, 62, 80, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .welcome-bar h2 {
+            font-size: 22px;
+            color: var(--primary);
+        }
+        
+        .logout-btn {
+            background: linear-gradient(to right, var(--accent), #c0392b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .category-card {
+            background: rgba(44, 62, 80, 0.85);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .category-header {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .category-content {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .product-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .product-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .product-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .product-price {
+            color: var(--warning);
+            font-weight: 700;
+        }
+        
+        .product-stock {
+            font-size: 14px;
+            color: #bbb;
+            font-style: italic;
+        }
+        
+        .benefit-box {
+            background: rgba(39, 174, 96, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefit-list {
+            padding-left: 20px;
+        }
+        
+        .benefit-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            margin: 25px 0;
+            border: none;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .categories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-store"></i>
+            <h1>AXEL STORE</h1>
+        </div>
+        <a href="https://t.me/axelganteng1" class="telegram-link" target="_blank">
+            <i class="fab fa-telegram"></i>
+            t.me/axelganteng1
+        </a>
+    </div>
+
+    <div class="container">
+        <div id="loginSection" class="login-section">
+            <h2><i class="fas fa-lock"></i> Login ke Axel Store</h2>
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            <button class="login-btn" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+
+        <div id="productSection" class="product-section">
+            <div class="welcome-bar">
+                <h2><i class="fas fa-store-alt"></i> Selamat Datang di Axel Store - Toko Terlengkap & Termurah!</h2>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <div class="categories-container">
+                <!-- PANEL MENU -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-th-large"></i> PANEL MENU
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>1GB</span>
+                                    <span class="product-price">1K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>2GB</span>
+                                    <span class="product-price">2K</span>
+                                </div>
+                            </div>
+                            <!-- Add other panel items similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>UNLI</span>
+                                    <span class="product-price">11K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>reseller</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ADMINPANEL</span>
+                                    <span class="product-price">20K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>patnert panel</span>
+                                    <span class="product-price">25K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ownerpanel</span>
+                                    <span class="product-price">30K</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-star"></i> BENEFIT RESELLER
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> bisa create panel pake bot</li>
+                                <li>> bisa jualan panel</li>
+                                <li>> bisa open sewa bot</li>
+                                <li>> spek r32 c8</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-crown"></i> BENEFIT ADMIN PANEL
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> BISA OPEN RESELLER</li>
+                                <li>> BISA OPEN SEWA BOT</li>
+                                <li>> BISA JUALAN PANEL</li>
+                                <li>> BISA CREATE PANEL SEPUASNYA</li>
+                                <li>> BISA JUALAN PANEL PAKE BOT</li>
+                                <li>> SPEK R32 C8</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-shield-alt"></i> BENEFIT PATNERT PANEL
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> BISA OPEN ADP</li>
+                                <li>> BISA OPEN RESELLER</li>
+                                <li>> BISA OPEN SEWA BOT</li>
+                                <li>> BISA JUALAN PANEL</li>
+                                <li>> BISA CREATE PANEL SEPUASNYA</li>
+                                <li>> ANTI KECOLONGAN</li>
+                                <li>> PANEL PRIVATE</li>
+                                <li>> SPEK R32 C8</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-gem"></i> BENEFIT OWNER PANEL
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> BISA JUALAN ADP</li>
+                                <li>> BISA JUALAN RESELLER</li>
+                                <li>> BISA OPEN PATNERT PANEL</li>
+                                <li>> FREE SC CPANEL</li>
+                                <li>> BISA JUALAN PANEL</li>
+                                <li>> BISA CREATE PANEL SEPUASNYA</li>
+                                <li>> BISA BALMOND ASAL USAHA</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST VPS MURAH + GACOR -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-server"></i> LIST VPS MURAH + GACOR
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>VPS RAM 8 CORE 3</span>
+                                    <span class="product-price">25K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>VPS RAM 16 CORE 8</span>
+                                    <span class="product-price">50K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>VPS RAM 32 CORE 8</span>
+                                    <span class="product-price">70K</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-gift"></i> BENEFIT BUY VPS R8 C3
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> FREE INSTAL TEMA PANEL</li>
+                                <li>> FREE EGG</li>
+                                <li>> FREE REQ NAMA DOMAIN</li>
+                                <li>> FREE PEMASANGAN CF</li>
+                                <li>> BISA OPEN RESELLER,PANEL,ADP,OWNER</li>
+                                <li>> FREE GARANSI 15 1X PLACE</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-gift"></i> BENEFIT BUY VPS R16 C8
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> FREE INSTAL TEMA PANEL</li>
+                                <li>> FREE EGG</li>
+                                <li>> FREE REQ NAMA DOMAIN</li>
+                                <li>> FREE PEMASANGAN CF</li>
+                                <li>> BISA OPEN RESELLER,PANEL,ADP,OWNER</li>
+                                <li>> FREE GARANSI 15 1X PLACE</li>
+                                <li>> BISA BUAT PANEL SEPUASNYA</li>
+                                <li>> FREE PEMASANGAN BOT CPANEL</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-gift"></i> BENEFIT BUY VPS R32 C8
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> FREE INSTAL TEMA PANEL</li>
+                                <li>> FREE EGG</li>
+                                <li>> FREE REQ NAMA DOMAIN</li>
+                                <li>> FREE PEMASANGAN CF</li>
+                                <li>> BISA OPEN RESELLER,PANEL,ADP,OWNER</li>
+                                <li>> FREE GARANSI 15 1X PLACE</li>
+                                <li>> BISA BUAT PANEL SEPUASNYA</li>
+                                <li>> FREE PEMASANGAN BOT CPANEL</li>
+                                <li>> FREE TUTOR</li>
+                                <li>> FREE PANEL</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST PET GROW A GARDEN -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-paw"></i> LIST PET GROW A GARDEN
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>DRAGON FLY RAINBOW</span>
+                                    <span class="product-stock">Stock: 3</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>RACCON RAINBOW</span>
+                                    <span class="product-stock">Stock: 2</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MIMIC OCTOPUS GOLDEN</span>
+                                    <span class="product-stock">Stock: 4</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>KITSUNE MERAH</span>
+                                    <span class="product-stock">Stock: 2</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MOON CAT</span>
+                                    <span class="product-stock">Stock: 20</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>TITAN MIMIC OCTOPUS</span>
+                                    <span class="product-stock">Stock: 1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST JOKI ML ADVANCE AXEL STORE -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-gamepad"></i> LIST JOKI ML ADVANCE AXEL STORE
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MASTER 1 BINTANG</span>
+                                    <span class="product-price">2K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>GRANDMASTER 1 BINTANG</span>
+                                    <span class="product-price">5K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>EPIC 1 BINTANG</span>
+                                    <span class="product-price">7K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MAWI 1 BINTANG</span>
+                                    <span class="product-price">9K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>HONOR 1 BINTANG</span>
+                                    <span class="product-price">11K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>GLORY 1 BINTANG</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>IMMORTAL 1 BINTANG</span>
+                                    <span class="product-price">20K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST AKUN ML SPEK DUBAI -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-user-ninja"></i> LIST AKUN ML SPEK DUBAI
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>KOLEKTOR SULTAN SKIN 778</span>
+                                    <span class="product-stock">Stock: 1</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>KOLEKTOR SULTAN SKIN 767 FULL LEGEND SKIN CC FULL</span>
+                                    <span class="product-stock">Stock: 2</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FULL SKIN LEGEND + SKIN CC 56</span>
+                                    <span class="product-stock">Stock: 5</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>POLOSAN LEGEND 5 BIJI + SKIN CC 7</span>
+                                    <span class="product-stock">Stock: 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OPEN MURID SC -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-graduation-cap"></i> OPEN MURID SC
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>Kursus Developer SC</span>
+                                    <span class="product-price">Harga: Nego</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-medal"></i> BENEFIT
+                            </div>
+                            <ul class="benefit-list">
+                                <li>> BISA JADI DEVELOPER</li>
+                                <li>> BISA BIKIN SC</li>
+                                <li>> GET FUNCTION FRESH</li>
+                                <li>> GET FREE BASE</li>
+                                <li>> balmond kalo usaha</li>
+                                <li>> get sc encrypt</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WTS AKUN ROBLOX -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fab fa-roblox"></i> WTS AKUN ROBLOX
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>AKUN BF LVL MAX + SWORD CDK,YAMA,DLL LENGKAP RACE CYBORG</span>
+                                    <span class="product-stock">Stock: 3</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>AKUN STEAL A BRAINROT SET 335 ROBUX ADA ANOMALI</span>
+                                    <span class="product-stock">Stock: 1</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>AKUN POLOSAN GROW A GARDEN DUIT 100K</span>
+                                    <span class="product-stock">Stock: 10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WTS PAKET JOKI HEMAT AXEL -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-tags"></i> WTS PAKET JOKI HEMAT AXEL
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>GM TO MAWI</span>
+                                    <span class="product-price">80K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>EPIC TO HONOR</span>
+                                    <span class="product-price">150K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MAWI TO GLORY</span>
+                                    <span class="product-price">200K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>HONOR TO GLORY</span>
+                                    <span class="product-price">100K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>GLORY TO IMMO</span>
+                                    <span class="product-price">320K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>IMMO 100 TO 600</span>
+                                    <span class="product-price">800K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST APK PREMIUM -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-mobile-alt"></i> LIST APK PREMIUM
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>CHATGPTPREM</span>
+                                    <span class="product-price">35K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>APK SAVEKONTAK</span>
+                                    <span class="product-price">5K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST JASA PEMBUATAN WEB JUDI -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-dice"></i> LIST JASA PEMBUATAN WEB JUDI
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>WEB SUDAH JADI</span>
+                                    <span class="product-price">5JT</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>WEB ADA 3000 GAME TAPI BLUM ADA COIN</span>
+                                    <span class="product-price">1JT</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>WEB ADA BANYAK PILIHAN + UDH SAMA COIN</span>
+                                    <span class="product-price">3JT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST HARGA DIAMOND ML -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-gem"></i> LIST HARGA DIAMOND ML
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>100 DM</span>
+                                    <span class="product-price">9K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>200 DM</span>
+                                    <span class="product-price">23K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>300 DM</span>
+                                    <span class="product-price">28K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JASA CRACK ENC SC -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-unlock"></i> JASA CRACK ENC SC
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>CRACK-SIU</span>
+                                    <span class="product-price">5K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>CRACK-EVAL</span>
+                                    <span class="product-price">8K</span>
+                                </div>
+                            </div>
+                            <!-- Add other crack services similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>CRACK-COSTUM</span>
+                                    <span class="product-price">20K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JASA ENCRYPT SC ANTI CRACK -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-lock"></i> JASA ENCRYPT SC ANTI CRACK
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ENC-SIU</span>
+                                    <span class="product-price">3K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ENC-EVAL</span>
+                                    <span class="product-price">5K</span>
+                                </div>
+                            </div>
+                            <!-- Add other encrypt services similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ENC-SUPER</span>
+                                    <span class="product-price">9K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JASA PEMBUATAN FUNCTION SC BUG WA -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-bug"></i> JASA PEMBUATAN FUNCTION SC BUG WA
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FUNCTION DELAY INVIS</span>
+                                    <span class="product-price">10K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FUNCTION DELAYHARD</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <!-- Add other bug functions similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FUNCTION COMBO</span>
+                                    <span class="product-price">10K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JASA PEMBUATAN FUNCTION BOT MD -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-robot"></i> JASA PEMBUATAN FUNCTION BOT MD
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>ANTITAGSW</span>
+                                    <span class="product-price">3K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>BRAT</span>
+                                    <span class="product-price">1K</span>
+                                </div>
+                            </div>
+                            <!-- Add other bot functions similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>TOIMG</span>
+                                    <span class="product-price">1K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST PEMBUATAN SC BUG -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-code"></i> LIST PEMBUATAN SC BUG
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>SC BUG FITUR CRASH-UI,IOS-FC,BULLDOZER,DELAYHARD,MENTION</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JASA PEMBUATAN BOT MD -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-robot"></i> JASA PEMBUATAN BOT MD
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>BOT MD 1K FITUR</span>
+                                    <span class="product-price">10K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>BOT MD 2K FITUR</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>BOT MD 3K FIRUR</span>
+                                    <span class="product-price">20K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LIST BOT BUG WA YG SUDAH JADI -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-bug"></i> LIST BOT BUG WA YG SUDAH JADI
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>AXELCRASH</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                                <div class="product-stock">FREE UPDATE 2X</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>AXELCRASH</span>
+                                    <span class="product-price">25K</span>
+                                </div>
+                                <div class="product-stock">FREE UPDATE SELAMANYA</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>RESELLER AXELCRASH</span>
+                                    <span class="product-price">35K</span>
+                                </div>
+                            </div>
+                            <!-- Add other bot bug options similarly -->
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-list"></i> FITUR SC AXELCRASH 
+                            </div>
+                            <ul class="benefit-list">
+                                <li>CRASH-UI</li>
+                                <li>ANGELIC-FORCE</li>
+                                <li>DELAYHARD</li>
+                                <li>trash-ui</li>
+                                <li>attack-sys</li>
+                                <li>kill-beta</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SC ALYACRASHER -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-bomb"></i> SC ALYACRASHER
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>SC ALYACRASHER</span>
+                                    <span class="product-price">20K</span>
+                                </div>
+                                <div class="product-stock">FREE UPDATE 2X</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>SC ALYACRASHER</span>
+                                    <span class="product-price">30K</span>
+                                </div>
+                                <div class="product-stock">FREE UPDATE PERMANEN</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>RESELLER ALYACRASHER</span>
+                                    <span class="product-price">45K</span>
+                                </div>
+                            </div>
+                            <!-- Add other ALYACRASHER options similarly -->
+                        </div>
+                        
+                        <div class="benefit-box">
+                            <div class="benefit-title">
+                                <i class="fas fa-bolt"></i> EFEK BUG
+                            </div>
+                            <ul class="benefit-list">
+                                <li>CRASH BETA 10MSG</li>
+                                <li>DELAY BETA NEW</li>
+                                <li>CRASH UI NEW</li>
+                                <li>FC INVIS NEW</li>
+                                <li>DELAYHARD INVIS</li>
+                                <li>FC HARD</li>
+                                <li>FC-WA</li>
+                                <li>TRASH-LASER</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OPEN JASA PEMBUATAN WEBSITE PHISING -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-fish"></i> OPEN JASA PEMBUATAN WEBSITE PHISING
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>Webp 1 -➤ MediaFire Mp4</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>Webp 2 -➤ Mediafire Zip</span>
+                                </div>
+                            </div>
+                            <!-- Add other website phishing options similarly -->
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>Webp 16 -➤ Ff Beta Testing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OPEN JUGA JASA BUG -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-bug"></i> OPEN JUGA JASA BUG
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>1 NOMOR</span>
+                                    <span class="product-price">3K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>2 NOMOR</span>
+                                    <span class="product-price">6K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>3 NOMOR</span>
+                                    <span class="product-price">12K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>5 NOMOR</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OPEN JUGA FILE ECER FRESH -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-file-alt"></i> OPEN JUGA FILE ECER FRESH
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FILE LINE 1 VALID 90% SKIN 100</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FILE LINE 2 VALID 90% SKIN 300</span>
+                                    <span class="product-price">35K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FILE LINE 3 VALID 90% SKIN 400</span>
+                                    <span class="product-price">60K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FILE LINE 4 VALID 90% SKIN 500</span>
+                                    <span class="product-price">70K</span>
+                                </div>
+                                <div class="product-stock">ISI 300</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>FILE LINE 5 ISI AKUN FF VALID 50%</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-stock" style="margin-top: 10px;">GARANSI DATA SALAH/KEBAN</div>
+                    </div>
+                </div>
+                
+                <!-- OPEN JUGA MURTEB -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-fire"></i> OPEN JUGA MURTEB
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURTEB PUBLIC</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURTEB PRIVATE</span>
+                                    <span class="product-price">25K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURTEB VVIP</span>
+                                    <span class="product-price">35K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURTEB VVIP + PRIVATE</span>
+                                    <span class="product-price">50K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURTEB PRIBADI + FREE TOOLS GA USAH NEBAR</span>
+                                    <span class="product-price">90K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OPEN JUGA MURBAND -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-users"></i> OPEN JUGA MURBAND
+                    </div>
+                    <div class="category-content">
+                        <div class="product-list">
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURBAND PUBLIC</span>
+                                    <span class="product-price">15K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>MURBAND PRIVATE</span>
+                                    <span class="product-price">25K</span>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-title">
+                                    <span>PATNERT MURBAND</span>
+                                    <span class="product-price">35K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2023 Axel Store - t.me/axelganteng1 | All Rights Reserved</p>
+                <p>Website designed with ❤️ for gamers and developers</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                // Simpan informasi login sederhana
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('username', username);
+                
+                // Tampilkan produk dan sembunyikan form login
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('productSection').style.display = 'block';
+            } else {
+                alert('Silakan isi username dan password!');
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            
+            // Sembunyikan produk dan tampilkan form login
+            document.getElementById('productSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        // Cek status login saat halaman dimuat
+        window.onload = function() {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('productSection').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
